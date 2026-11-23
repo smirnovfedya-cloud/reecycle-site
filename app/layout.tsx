@@ -42,6 +42,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWT39NJW"></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
+          }}
+        />
         <script async src="https://www.googletagmanager.com/gtm.js?id=G-LJJ0ZDZVH8"></script>
         <script
           dangerouslySetInnerHTML={{
