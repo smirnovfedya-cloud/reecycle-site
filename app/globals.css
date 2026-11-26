@@ -722,6 +722,9 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; heigh
 .site-footer { position:relative; display:grid; grid-template-columns:1.2fr .8fr .8fr 1fr; gap:5vw; padding:70px 5vw 95px; background:#03140e; color:white; }
 .site-footer-brand { display:flex; flex-direction:column; gap:17px; align-items:flex-start; font-size:21px; font-weight:620; letter-spacing:-.035em; }.site-footer-brand img{width:80px;filter:brightness(0) invert(1)}
 .site-footer>div { display:flex; flex-direction:column; gap:10px; }.site-footer>div>span,.site-footer-cta>span{margin-bottom:7px;color:var(--orange);font:650 7px "REE Mono",monospace;letter-spacing:.12em}.site-footer>div>a:not(.action-link),.site-footer p{margin:0;color:rgba(255,255,255,.55);font-size:12px;line-height:1.45}.site-footer>div>a:hover{color:white}.site-footer-cta .action-link{margin-top:8px}.site-footer>small{position:absolute;left:5vw;right:5vw;bottom:28px;padding-top:18px;border-top:1px solid var(--line-light);color:rgba(255,255,255,.3);font:550 7px "REE Mono",monospace;letter-spacing:.09em;text-transform:uppercase}
+.site-footer-socials { display:flex; flex-wrap:wrap; column-gap:16px; }
+.site-footer-socials a { display:inline-flex; align-items:center; min-height:32px; color:rgba(255,255,255,.8); font-size:.875rem; text-decoration:underline; text-decoration-color:var(--line-light); text-underline-offset:.25em; }
+.site-footer-socials a:hover,.site-footer-socials a:focus-visible { color:white; text-decoration-color:var(--orange); }
 
 .service-hero { min-height:88svh; position:relative; display:flex; align-items:end; overflow:hidden; background:#03140e; }
 .service-hero-image { position:absolute; inset:0; background-size:cover; background-position:center; transform:scale(1.02); }
