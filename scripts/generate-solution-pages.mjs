@@ -69,7 +69,7 @@ export async function generateSolutionPages() {
   <meta property="og:title" content="${escapeHtml(solution.seoTitle)}" />
   <meta property="og:description" content="${escapeHtml(solution.description)}" />
   <meta property="og:url" content="${canonical}" />
-  <meta property="og:image" content="${siteUrl}/og.png" />
+  <meta property="og:image" content="${siteUrl}/og.png?v=2" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- Meta Pixel Code -->
   <script>

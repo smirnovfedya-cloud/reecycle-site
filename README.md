@@ -21,6 +21,10 @@ npx vite --config vite.pages.config.ts
 
 The static production build is written to `pages-dist/`.
 
+To regenerate `public/og.png` on Windows, run `python scripts/create-og.py`
+with Pillow and the Node package `sharp` available. The generator uses the
+same SVG wordmark as the site header.
+
 ## Deployment
 
 Pushes to `main` run `.github/workflows/deploy-pages.yml`, build the multi-page Vite site and publish it to GitHub Pages.

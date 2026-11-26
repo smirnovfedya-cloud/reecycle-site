@@ -110,9 +110,14 @@ test("public contact details are normalized", async () => {
 });
 
 test("the production build contains every direct GitHub Pages route", async () => {
+  const socialImage = await readFile(new URL("pages-dist/og.png", root));
+  assert.equal(socialImage.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  assert.equal(socialImage.readUInt32BE(16), 1200);
+  assert.equal(socialImage.readUInt32BE(20), 630);
   for (const [file] of routes) {
     const outputFile = file.replace("static-site/", "pages-dist/");
     const html = await readFile(new URL(outputFile, root), "utf8");
+    assert.ok(html.includes('property="og:image" content="https://reecycle.app/og.png?v=2"'), outputFile);
     assert.match(html, /assets\/main-[^\"]+\.js/);
     assert.match(html, /assets\/main-[^\"]+\.css/);
   }

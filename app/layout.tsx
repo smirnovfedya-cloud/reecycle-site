@@ -24,13 +24,13 @@ export const metadata: Metadata = {
     title: "REE — The Waste Reduction Company",
     description: "Find what is in the bags, recover what still has value and turn the result into reportable data.",
     type: "website",
-    images: [{ url: "/og.png", width: 1732, height: 909, alt: "REE — The Waste Reduction Company" }],
+    images: [{ url: "/og.png?v=2", width: 1200, height: 630, alt: "REE — The Waste Reduction Company" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "REE — The Waste Reduction Company",
     description: "Independent waste reduction, recycling and reporting in the UAE.",
-    images: ["/og.png"],
+    images: ["/og.png?v=2"],
   },
 };
 

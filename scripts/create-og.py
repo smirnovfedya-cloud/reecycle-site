@@ -1,10 +1,13 @@
+from io import BytesIO
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 import math
 import random
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "og.png"
+LOGO = ROOT / "public" / "assets" / "ree-logo.svg"
 W, H = 1200, 630
 
 INK = "#061b14"
@@ -20,8 +23,28 @@ condensed_path = r"C:\Windows\Fonts\bahnschrift.ttf"
 def font(path, size):
     return ImageFont.truetype(path, size)
 
+def logo_mask(width):
+    # Render the site's exact SVG geometry. Alpha lets the same wordmark
+    # appear white in the header and dark on the orange machine.
+    logo_png = subprocess.run(
+        [
+            "node",
+            "-e",
+            'require("sharp")(process.argv[1]).resize(Number(process.argv[2])).png().pipe(process.stdout)',
+            str(LOGO),
+            str(width * 4),
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        check=True,
+    ).stdout
+    with Image.open(BytesIO(logo_png)) as logo:
+        alpha = logo.convert("RGBA").getchannel("A")
+        return alpha.resize((width, round(alpha.height / 4)), Image.Resampling.LANCZOS)
+
 canvas = Image.new("RGB", (W, H), INK)
 draw = ImageDraw.Draw(canvas)
+wordmark = logo_mask(86)
 
 # Quiet technical grid, fading toward the copy.
 for x in range(600, W, 42):
@@ -31,7 +54,7 @@ for y in range(0, H, 42):
     draw.line((600, y, W, y), fill="#0c3024", width=1)
 
 # Brand lockup.
-draw.text((66, 46), "ree", font=font(bold_path, 58), fill=PAPER, anchor="la")
+canvas.paste("#ffffff", (66, 55), wordmark)
 draw.text((172, 56), "WASTE REDUCTION\nCOMPANY", font=font(condensed_path, 13), fill="#91a49a", spacing=2)
 draw.line((66, 121, 1134, 121), fill="#315044", width=1)
 draw.ellipse((1115, 52, 1127, 64), fill=ORANGE)
@@ -47,7 +70,7 @@ draw.text((70, 508), "We help UAE businesses reduce waste and recover value from
 # Reduction engine: one waste stream enters, several controlled streams leave.
 box = (720, 205, 920, 422)
 draw.rounded_rectangle(box, radius=22, fill=ORANGE, outline="#ff8c5d", width=2)
-draw.text((746, 232), "REE", font=font(bold_path, 44), fill=INK)
+canvas.paste(INK, (748, 240), wordmark)
 draw.text((748, 287), "OPEN  SORT  WEIGH", font=font(condensed_path, 11), fill=INK_2)
 draw.line((748, 317, 891, 317), fill="#b73c10", width=2)
 draw.text((748, 339), "DATA + RECOVERY", font=font(condensed_path, 11), fill=INK_2)
