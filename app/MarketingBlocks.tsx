@@ -45,21 +45,37 @@ export function ActionLink({
   );
 }
 
+const navigation: readonly [RouteKey, string][] = [
+  ["recycling", "Recycling"],
+  ["consulting", "Consulting"],
+  ["products", "Products"],
+  ["workshops", "Workshops"],
+  ["about", "About"],
+];
+
 export function SiteHeader({ current = "" }: { current?: RouteKey }) {
+  const links = () => navigation.map(([route, label]) => (
+    <a key={route} href={routeHref(route, current)} className={current === route ? "active" : undefined}>{label}</a>
+  ));
+
   return (
-    <nav className="nav-shell nav-marketing" aria-label="Main navigation">
-      <a className="brand" href={routeHref("", current)} aria-label="REE home">
+    <nav className={current ? "nav-shell nav-marketing" : "nav-shell"} aria-label="Main navigation">
+      <a className="brand" href={current ? routeHref("", current) : "#top"} aria-label="REE home">
         <img src={assetHref("ree-logo.svg", current)} alt="REE" />
         <span>Waste Reduction<br />Company</span>
       </a>
-      <div className="nav-links">
-        <a className={current === "recycling" ? "active" : ""} href={routeHref("recycling", current)}>Recycling</a>
-        <a className={current === "consulting" ? "active" : ""} href={routeHref("consulting", current)}>Consulting</a>
-        <a className={current === "products" ? "active" : ""} href={routeHref("products", current)}>Products</a>
-        <a className={current === "workshops" ? "active" : ""} href={routeHref("workshops", current)}>Workshops</a>
-        <a className={current === "about" ? "active" : ""} href={routeHref("about", current)}>About</a>
+      <div className="nav-links">{links()}</div>
+      <div className="nav-actions">
+        <a className="nav-cta" href={siteVisitHref} target="_blank" rel="noreferrer" aria-label="Book a free site visit at your business on WhatsApp; opens in a new tab"><i /> Free site visit <Arrow /></a>
+        <details className="nav-mobile-menu" onKeyDown={(event) => {
+          if (event.key !== "Escape" || !event.currentTarget.open) return;
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector("summary")?.focus();
+        }}>
+          <summary>Menu <span className="nav-menu-icon" aria-hidden="true" /></summary>
+          <div className="nav-mobile-panel">{links()}</div>
+        </details>
       </div>
-      <a className="nav-cta" href={siteVisitHref} target="_blank" rel="noreferrer" aria-label="Book a free site visit at your business on WhatsApp; opens in a new tab"><i /> Free site visit <Arrow /></a>
     </nav>
   );
 }

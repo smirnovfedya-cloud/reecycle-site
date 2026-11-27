@@ -14,9 +14,9 @@ const routes = [
   ...solutionData.map((solution) => [`static-site/${solution.slug}/index.html`, `https://reecycle.app/${solution.slug}/`]),
 ];
 
-test("every marketing route has a complete SEO head", async () => {
+test("every published marketing route has a complete SEO head", async () => {
   for (const [file, canonical] of routes) {
-    const html = await readFile(new URL(file, root), "utf8");
+    const html = await readFile(new URL(file.replace("static-site/", "pages-dist/"), root), "utf8");
     assert.match(html, /<title>[^<]{20,70}<\/title>/);
     assert.match(html, /<meta name="description" content="[^\"]{80,180}"/);
     assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`));
@@ -25,10 +25,40 @@ test("every marketing route has a complete SEO head", async () => {
     assert.match(html, /property="og:image"/);
     assert.match(html, /name="twitter:card"/);
     assert.match(html, /application\/ld\+json/);
-    assert.match(html, /<noscript><main><h1>/);
     const jsonLd = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)?.[1];
     assert.ok(jsonLd, `${file} is missing JSON-LD`);
     assert.doesNotThrow(() => JSON.parse(jsonLd));
+  }
+});
+
+test("every published route exposes its full main content and mobile navigation before JavaScript", async () => {
+  const destinations = ["recycling", "consulting", "products", "workshops", "about"];
+  const representativeCopy = [
+    "recover value from what remains", "Reports show collection, not material outcome", "Most businesses are flying blind",
+    "Jumeirah Eco Village", "One ordinary outlet", "See the sorting, the data and the products",
+    ...solutionData.map(({ title }) => title),
+  ];
+
+  for (const [index, [file, canonical]] of routes.entries()) {
+    const copy = representativeCopy[index];
+    const outputFile = file.replace("static-site/", "pages-dist/");
+    const html = await readFile(new URL(outputFile, root), "utf8");
+    const slug = new URL(canonical).pathname.split("/").filter(Boolean)[0] ?? "home";
+    const page = html.split(`<div id="root" data-ree-route="${slug}">`)[1];
+    assert.ok(page, `${outputFile} has no rendered root`);
+    assert.doesNotMatch(html, /<noscript>\s*<main\b/);
+    const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    assert.ok(main, `${outputFile} has no rendered main`);
+    assert.equal((main.match(/<h1\b/g) ?? []).length, 1, outputFile);
+    const text = main.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ");
+    assert.ok(text.length > 1000 && text.toLowerCase().includes(copy.toLowerCase()), `${outputFile} lost its route content: ${copy}`);
+    const menu = page.match(/<details class="nav-mobile-menu"><summary>Menu[\s\S]*?<\/details>/)?.[0];
+    assert.ok(menu, `${outputFile} has no native mobile menu`);
+    for (const destination of destinations) {
+      const prefix = slug === "home" ? "" : "../";
+      assert.ok(menu.includes(`href="${prefix}${destination}/"`), `${outputFile} missing navigation to ${destination}`);
+    }
+    assert.ok(page.includes('class="site-footer"'), `${outputFile} has no rendered footer`);
   }
 });
 

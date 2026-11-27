@@ -20,6 +20,8 @@ npx vite --config vite.pages.config.ts
 ```
 
 The static production build is written to `pages-dist/`.
+Each route is pre-rendered from the shared React page tree during the build;
+the browser hydrates that HTML to enable interactive features.
 
 To regenerate `public/og.png` on Windows, run `python scripts/create-og.py`
 with Pillow and the Node package `sharp` available. The generator uses the

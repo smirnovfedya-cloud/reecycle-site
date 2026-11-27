@@ -2,7 +2,7 @@
 
 import OutcomeFlow from "./OutcomeFlow";
 import RadarMachine from "./RadarMachine";
-import { CredibilityBlock, SiteFooter, WasteControlPanel, routeHref, siteVisitHref, whatsappHref } from "./MarketingBlocks";
+import { CredibilityBlock, SiteFooter, SiteHeader, WasteControlPanel, routeHref, siteVisitHref, whatsappHref } from "./MarketingBlocks";
 
 const services = [
   { number: "01", slug: "recycling", title: "Recycling & reporting", copy: "We set up the bins, collect, physically sort and document recoverable materials — with reporting your sustainability team can use.", route: ["Set up", "Collect", "Sort", "Report"], tags: ["Collection", "ESG data"], href: routeHref("recycling") },
@@ -25,12 +25,9 @@ function ActionLink({ children, href = whatsappHref }: { children: React.ReactNo
 
 export default function Home() {
   return (
+    <>
+    <SiteHeader />
     <main>
-      <nav className="nav-shell" aria-label="Main navigation">
-        <a className="brand" href="#top" aria-label="REE home"><img src="assets/ree-logo.svg" alt="REE" /><span>Waste Reduction<br />Company</span></a>
-        <div className="nav-links"><a href={routeHref("recycling")}>Recycling</a><a href={routeHref("consulting")}>Consulting</a><a href={routeHref("products")}>Products</a><a href={routeHref("workshops")}>Workshops</a><a href={routeHref("about")}>About</a></div>
-        <a className="nav-cta" href={siteVisitHref} target="_blank" rel="noreferrer" aria-label="Book a free site visit at your business on WhatsApp; opens in a new tab"><i /> Free site visit <Arrow /></a>
-      </nav>
 
       <section className="hero hero-positioning" id="top">
         <div className="hero-media"><RadarMachine /></div>
@@ -88,7 +85,8 @@ export default function Home() {
         <p>We will come to your business, look at the bins, waste rooms and current operating setup, then identify the first practical opportunities.</p>
         <div className="final-actions"><ActionLink href={siteVisitHref}>Book the free site visit</ActionLink><a href={whatsappHref}>Chat with REE</a></div>
       </section>
-      <SiteFooter />
     </main>
+    <SiteFooter />
+    </>
   );
 }
