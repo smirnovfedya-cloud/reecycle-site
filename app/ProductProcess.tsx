@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { assetHref } from "./MarketingBlocks";
 
 const stages = [
-  { name: "Idea", line: "Tell us what you need.", image: "process/gift-sketch.webp", alt: "Illustrative pencil sketches of conference gift ideas: a spiral notebook and pen, a name badge and a coaster." },
-  { name: "Design", line: "Choose the colours and details.", image: "process/gift-design.webp", alt: "Illustrative notebook and pen design options in green and turquoise, with recycled-plastic samples and sketches of cover corners and pen shapes." },
-  { name: "Make", line: "Ready for your event.", image: "process/gift-made.webp", alt: "Concept render of a matching recycled-plastic spiral notebook and pen on a conference desk. The cover reads World Sustainability Conference 2026." },
+  { name: "Idea", line: "Start with a reason to make it.", image: "process/gift-sketch.webp", alt: "Illustrative pencil sketches of conference gift ideas: a spiral notebook and pen, a name badge and a coaster." },
+  { name: "Design", line: "Give the idea its own shape.", image: "process/gift-design.webp", alt: "Illustrative notebook and pen design options in green and turquoise, with recycled-plastic samples and sketches of cover corners and pen shapes." },
+  { name: "Make", line: "Put the material to work.", image: "process/gift-made.webp", alt: "Concept render of a matching recycled-plastic spiral notebook and pen on a conference desk. The cover reads World Sustainability Conference 2026." },
 ];
 
 export default function ProductProcess() {
