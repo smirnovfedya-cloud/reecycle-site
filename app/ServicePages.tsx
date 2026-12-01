@@ -74,7 +74,7 @@ const serviceData = {
     kicker: "CIRCULAR PRODUCTS / MADE IN UAE",
     title: <>Less waste,<br /><em>more things to love.</em></>,
     intro: "Custom gifts, awards and furniture — designed and made in the UAE from locally collected plastic waste.",
-    proof: ["Custom design", "Local fabrication", "A story people can touch"],
+    proof: [],
     image: "circular-products-v3.png",
   },
 } as const;
@@ -88,8 +88,8 @@ function ServiceHero({ type }: { type: ServiceKey }) {
         <span className="eyebrow"><i /> {data.kicker}</span>
         <h1>{data.title}</h1>
         <p>{data.intro}</p>
-        <div className="service-hero-actions"><ActionLink href={whatsappHref}>Chat with REE</ActionLink><ActionLink href={siteVisitHref} light>Free site visit at your business</ActionLink></div>
-        <div className="service-proof-line">{data.proof.map((item, index) => <span key={item}><i>0{index + 1}</i>{item}</span>)}</div>
+        <div className="service-hero-actions"><ActionLink href={whatsappHref}>{type === "products" ? "Discuss your product idea" : "Chat with REE"}</ActionLink>{type !== "products" && <ActionLink href={siteVisitHref} light>Free site visit at your business</ActionLink>}</div>
+        {data.proof.length > 0 && <div className="service-proof-line">{data.proof.map((item, index) => <span key={item}><i>0{index + 1}</i>{item}</span>)}</div>}
       </div>
       <div className="service-hero-code">REE / {type.toUpperCase()} / UAE</div>
     </section>
