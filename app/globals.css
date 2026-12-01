@@ -1190,7 +1190,7 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; heigh
 /* One project at a time, with native scroll-snap as the no-script baseline. */
 .product-case-gallery{background:var(--paper);color:var(--ink);padding-top:85px;padding-bottom:75px}
 .case-gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:35px}
-.case-gallery-heading h2{font-size:clamp(40px,5.2vw,76px);line-height:1.04;font-weight:500;letter-spacing:-.055em;margin:20px 0 0}.case-gallery-heading>p{font-size:17px;line-height:1.5;margin:0}
+.case-gallery-heading h2{font-size:clamp(40px,5.2vw,76px);line-height:1.04;font-weight:500;letter-spacing:-.055em;margin:0}
 .case-gallery-track{position:relative;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}.case-gallery-track::-webkit-scrollbar{display:none}
 .case-gallery-track:focus-visible{outline:3px solid var(--green);outline-offset:6px}
 .case-slide{display:grid;grid-template-columns:38% 62%;flex:0 0 100%;min-width:0;height:clamp(530px,68svh,730px);scroll-snap-align:start;scroll-snap-stop:always;background:var(--ink);color:var(--paper)}
@@ -1211,8 +1211,8 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; heigh
 /* Three clear product signatures, shared by the catalogue and product pages. */
 .product-benefits{background:var(--paper);gap:12px;padding-top:24px;padding-bottom:70px}
 .product-benefits article,.product-benefits article:first-child,.product-benefits article:last-child{padding:34px;border:0;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;gap:42px}
-.product-benefits .benefit-material{background:var(--mint);color:var(--ink)}.product-benefits .benefit-local{background:#0d442f;color:var(--mint)}.product-benefits .benefit-cycle{background:var(--orange);color:var(--ink)}
-.product-benefits svg{width:88px;height:88px;margin:0;color:inherit;flex-shrink:0}
+.product-benefits article{background:var(--forest);color:var(--paper)}
+.product-benefits svg{width:88px;height:88px;margin:0;color:var(--mint);flex-shrink:0}
 .product-benefits h2{font-size:clamp(28px,3.2vw,46px);font-weight:600;line-height:1.04;letter-spacing:-.045em;margin:0}
 .product-catalog .catalog-heading>p{font-size:20px;line-height:1.6}
 
@@ -1235,7 +1235,7 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; heigh
   .product-process-film{padding:60px 6vw}.process-film-heading{margin-bottom:32px}.process-film-heading h2{font-size:42px;line-height:1.06}
   .process-film-layout{grid-template-columns:1fr;gap:28px}.process-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.process-stages button{padding:16px 0 0;gap:9px;align-content:start}.process-stages button:last-child{border-bottom:0}.process-stage-name{font-size:clamp(26px,7.6vw,34px)}.process-stage-line{font-size:13px;line-height:1.45}
   .process-frame{aspect-ratio:3/4}.process-frame-image{height:auto;top:auto;bottom:0;aspect-ratio:1;object-fit:contain}.process-art-word{font-size:clamp(68px,22.5vw,88px);left:19px;top:22px}.process-message{top:20px;left:24px;right:20px;padding:17px 18px;font-size:14px;line-height:1.45}.process-message p+p{margin-top:10px}.process-motion{right:12px;bottom:12px}
-  .product-case-gallery{padding:60px 6vw 50px}.case-gallery-heading{display:block;margin-bottom:28px}.case-gallery-heading h2{font-size:42px}.case-gallery-heading>p{font-size:15px;margin-top:18px}.case-gallery-heading>p br{display:none}.case-gallery-heading>p br:after{content:" "}
+  .product-case-gallery{padding:60px 6vw 50px}.case-gallery-heading{display:block;margin-bottom:28px}.case-gallery-heading h2{font-size:42px}
   .case-slide{grid-template-columns:1fr;grid-template-rows:280px 340px;height:620px}.case-slide-image{grid-row:1}.case-slide-copy{padding:25px;gap:16px}.case-slide-kind{display:none}.case-slide-client{font-size:11px;margin-bottom:12px}.case-slide h3{font-size:37px;line-height:1.03;margin-bottom:16px}.case-slide-summary{font-size:15px;line-height:1.6}.case-story-link{padding-top:14px;font-size:14px}.case-slide-image>span{left:14px;bottom:14px;right:14px;font-size:9px;padding:7px 9px}
   .case-gallery-controls{gap:12px;margin-top:18px}.case-selectors{gap:4px;flex-wrap:nowrap}.case-selectors a{min-width:30px}.case-paging{gap:5px}.case-paging>span{display:none}.case-paging button{width:44px;height:44px}
   .product-benefits{grid-template-columns:1fr;gap:10px;padding:0 6vw 60px}.product-benefits article,.product-benefits article:first-child,.product-benefits article:last-child{min-height:185px;padding:28px;flex-direction:row;align-items:center;gap:25px}.product-benefits svg{width:68px;height:68px}.product-benefits h2{font-size:30px;flex:1}

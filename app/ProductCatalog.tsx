@@ -56,8 +56,13 @@ export function ProductCatalogue() {
 }
 
 function BenefitIcon({ kind }: { kind: "material" | "local" | "cycle" }) {
-  return <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="square" strokeLinejoin="round" aria-hidden="true">
-    {kind === "material" ? <><path d="M21 32 50 15l29 17v36L50 85 21 68Z" /><path d="m21 32 29 18 29-18M50 50v35" /><path d="m35 24 29 18" /></> : kind === "local" ? <><path d="M14 81h72M20 81V44l23 13V33l23 13V19h14v62" /><path d="M35 70h2m17 0h2" /><path d="M18 20h18M27 11v18" strokeWidth="6" /></> : <><path d="M20 41a31 31 0 0 1 54-15l7 9M81 15v20H61M80 59a31 31 0 0 1-54 15l-7-9M19 85V65h20" /><circle cx="50" cy="50" r="5" fill="currentColor" stroke="none" /></>}
+  return <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+    {kind === "material" ? <>
+      {[0, 120, 240].map((angle) => <g key={angle} transform={`rotate(${angle} 48 48)`}><path d="m33 27 10-17a6 6 0 0 1 10 0l15 26" /><path d="m51 32 17 4 4-17" /></g>)}
+    </> : kind === "local" ? <>
+      <path d="M14 80V40l23 13V40l23 13v27H14Z" />
+      <path d="M60 53 65 16h11l6 64H60M26 66v3m17-3v3" />
+    </> : <path d="M48 48C38 34 32 27 23 27 12 27 6 36 6 48s6 21 17 21c9 0 15-7 25-21s16-21 25-21c11 0 17 9 17 21s-6 21-17 21c-9 0-15-7-25-21Z" />}
   </svg>;
 }
 
