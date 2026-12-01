@@ -72,7 +72,7 @@ const serviceData = {
   },
   products: {
     kicker: "CIRCULAR PRODUCTS / MADE IN UAE",
-    title: <>Turn local waste<br /><em>into something people keep.</em></>,
+    title: <>Less waste,<br /><em>more things to love.</em></>,
     intro: "Custom gifts, awards and furniture — designed and made in the UAE from locally collected plastic waste.",
     proof: ["Custom design", "Local fabrication", "A story people can touch"],
     image: "circular-products-v3.png",
