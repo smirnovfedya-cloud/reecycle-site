@@ -7,6 +7,7 @@ const root = new URL("../", import.meta.url);
 const solutionData = JSON.parse(await readFile(new URL("content/solutions.json", root), "utf8"));
 const catalogue = JSON.parse(await readFile(new URL("content/products.json", root), "utf8"));
 const productData = catalogue.products;
+const caseData = JSON.parse(await readFile(new URL("content/product-cases.json", root), "utf8"));
 const routes = [
   ["static-site/index.html", "https://reecycle.app/"],
   ["static-site/recycling/index.html", "https://reecycle.app/recycling/"],
@@ -16,6 +17,7 @@ const routes = [
   ["static-site/about/index.html", "https://reecycle.app/about/"],
   ...solutionData.map((solution) => [`static-site/${solution.slug}/index.html`, `https://reecycle.app/${solution.slug}/`]),
   ...productData.map((product) => [`static-site/${product.slug}/index.html`, `https://reecycle.app/${product.slug}/`]),
+  ...caseData.map((item) => [`static-site/${item.slug}/index.html`, `https://reecycle.app/${item.slug}/`]),
 ];
 
 test("every published marketing route has a complete SEO head", async () => {
@@ -42,6 +44,7 @@ test("every published route exposes its full main content and mobile navigation 
     "Jumeirah Eco Village", "One ordinary outlet", "See the sorting, the data and the products",
     ...solutionData.map(({ title }) => title),
     ...productData.map(({ name }) => name),
+    ...caseData.map(({ seoHeading }) => seoHeading),
   ];
 
   for (const [index, [file, canonical]] of routes.entries()) {
@@ -152,7 +155,7 @@ test("the production build contains every direct GitHub Pages route", async () =
   for (const [file] of routes) {
     const outputFile = file.replace("static-site/", "pages-dist/");
     const html = await readFile(new URL(outputFile, root), "utf8");
-    const product = productData.find((item) => file === `static-site/${item.slug}/index.html`);
+    const product = [...productData, ...caseData].find((item) => file === `static-site/${item.slug}/index.html`);
     const socialUrl = product ? `https://reecycle.app/assets/${product.image}` : "https://reecycle.app/og.png?v=2";
     assert.ok(html.includes(`property="og:image" content="${socialUrl}"`), outputFile);
     assert.match(html, /assets\/main-[^\"]+\.js/);
@@ -164,10 +167,10 @@ test("the product collection is visible without scripts and links to every produ
   const html = await readFile(new URL("pages-dist/products/index.html", root), "utf8");
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
   assert.ok(main);
-  assert.ok(main.indexOf('class="portfolio-section') < main.indexOf('id="catalogue"'));
+  assert.ok(main.indexOf('class="product-case-gallery') >= 0);
+  assert.ok(main.indexOf('class="product-case-gallery') < main.indexOf('id="catalogue"'));
   assert.doesNotMatch(main, /HANDS-ON WORKSHOPS|THREE WAYS TO START|Where should we send it|THE PEOPLE BEHIND THE DATA|Independent enough to check/);
-  assert.match(main, /Generation is not connected/);
-  assert.match(main, /<button[^>]*disabled[^>]*>Generate a concept/);
+  assert.doesNotMatch(main, /product-idea-preview|Generate a concept|Generation is not connected/);
   assert.match(main, /Continue in WhatsApp/);
   for (const category of catalogue.categories) assert.ok(main.includes(`id="${category.id}"`));
   for (const product of productData) assert.ok(main.includes(`href="../${product.slug}/"`));
@@ -192,9 +195,31 @@ test("every product has a real local image, honest quote data and its own custom
     assert.match(html, /name="email"[^>]*type="email"|type="email"[^>]*name="email"/);
     assert.match(html, /required=""/);
     assert.match(html, /Opens WhatsApp with your brief/);
-    assert.match(html, /100% recycled plastic/);
-    assert.match(html, /Refills, frames and other components are specified separately/);
+    assert.match(html, /100% recycled<br\s*\/>plastic/);
     assert.doesNotMatch(html, /D:\\|Google Drive|catalog-assets|source\.pdf/);
+  }
+});
+
+test("the gallery exposes all case links without scripts and each case ships its own story and metadata", async () => {
+  const landing = await readFile(new URL("pages-dist/products/index.html", root), "utf8");
+  assert.match(landing, /aria-roledescription="carousel"/);
+  assert.equal((landing.match(/class="case-slide"/g) ?? []).length, caseData.length);
+  const slugs = new Set();
+  for (const [index, item] of caseData.entries()) {
+    assert.ok(!slugs.has(item.slug));
+    slugs.add(item.slug);
+    assert.ok(landing.includes(`href="../${item.slug}/"`));
+    assert.ok(landing.includes(`href="#case-${index + 1}"`));
+    assert.ok(productData.some((product) => product.slug === item.relatedProduct));
+    assert.ok((await readFile(new URL(`public/assets/${item.image}`, root))).length > 1000);
+    const html = await readFile(new URL(`pages-dist/${item.slug}/index.html`, root), "utf8");
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]);
+    const story = schema['@graph'].find((entry) => entry['@type'] === 'CreativeWork');
+    assert.equal(story.name, item.seoHeading);
+    assert.equal(story.url, `https://reecycle.app/${item.slug}/`);
+    for (const section of item.sections) assert.ok(story.text.includes(section.text));
+    assert.ok(html.includes('href="../products/#custom-project"'));
+    assert.doesNotMatch(html, /D:\\|Google Drive|quotation\.pdf|delivery note/);
   }
 });
 

@@ -10,6 +10,10 @@ For a new product, copy a data entry, choose a unique slug beginning `recycled-p
 
 Run `npm run build:pages` and `npm test`. The build generates `static-site/<slug>/index.html`, pre-renders the full React page and updates the sitemap. It removes previously generated product shells for entries deleted from the catalogue. Review generated shell changes with the data changes; never commit `pages-dist/`.
 
-The shared product benefits and enquiry form live in `app/ProductCatalog.tsx`. The form opens a pre-filled WhatsApp draft for the visitor to review and send; it does not store a lead or send an email. Without JavaScript, direct contact links remain available. The Product Ideas panel is a disabled concept preview with no API integration.
+The shared product benefits and enquiry form live in `app/ProductCatalog.tsx`. The form opens a pre-filled WhatsApp draft for the visitor to review and send; it does not store a lead or send an email. Without JavaScript, direct contact links remain available. The Product Ideas concept is not rendered; a separate pilot is required before adding it to the page.
+
+Portfolio projects live in `content/product-cases.json`. Each entry supplies one gallery slide and its own pre-rendered case page, metadata and sitemap URL. Use a permanent `project-` slug, verified project details and actual project photography. Keep evidence records and commercial documents outside the repository. `relatedProduct` must match a catalogue slug. The gallery supports native scrolling and anchor links without JavaScript; buttons and arrow keys enhance navigation after hydration.
+
+`app/ProductProcess.tsx` contains the three visual process states. Rotation runs only while the section is visible, with a pause control, manual stage selection and respect for reduced-motion preferences.
 
 Validate the relevant desktop and mobile views before any separately authorised release.

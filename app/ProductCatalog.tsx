@@ -20,7 +20,10 @@ export type CatalogProduct = {
   seoDescription: string;
 };
 
-export const products = catalogue.products as CatalogProduct[];
+export const products: CatalogProduct[] = catalogue.products.map((product) => ({
+  ...product,
+  specs: Object.fromEntries(Object.entries(product.specs).filter((entry): entry is [string, string] => typeof entry[1] === "string")),
+}));
 export const productCategories = catalogue.categories;
 export const findProduct = (slug: string) => products.find((product) => product.slug === slug);
 const productHref = (slug: string) => `../${slug}/`;
@@ -40,7 +43,7 @@ export function ProductCatalogue() {
   const [active, setActive] = useState("all");
   const visible = active === "all" ? products : products.filter((product) => product.category === active);
   return <section className="product-catalog section-pad" id="catalogue" aria-labelledby="catalogue-title">
-    <div className="catalog-heading"><div><span className="section-index">THE PRODUCT COLLECTION</span><h2 id="catalogue-title">Find your starting point.</h2></div><p>Useful objects. A different material story. Choose a format, then make it yours with colour, branding and a brief.</p></div>
+    <div className="catalog-heading"><div><span className="section-index">USEFUL OBJECTS. MADE TO ORDER.</span><h2 id="catalogue-title">Recycled plastic<br />product catalog.</h2></div><p>100% recycled plastic.<br />Made in the UAE.<br />Made for your brief.</p></div>
     <nav className="catalog-filters" aria-label="Product categories">
       {[{ id: "all", name: "All products" }, ...productCategories].map((category) => <a key={category.id} href={category.id === "all" ? "#catalogue" : `#${category.id}`} aria-current={active === category.id ? "true" : undefined} onClick={(event) => { event.preventDefault(); setActive(category.id); }}>
         {category.name}<span>{category.id === "all" ? products.length : products.filter((product) => product.category === category.id).length}</span>
@@ -53,19 +56,19 @@ export function ProductCatalogue() {
 }
 
 function BenefitIcon({ kind }: { kind: "material" | "local" | "cycle" }) {
-  return <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-    {kind === "material" ? <><path d="m24 5 17 10v18L24 43 7 33V15Z" /><path d="m7 15 17 10 17-10M24 25v18M16 10l17 10v10" /></> : kind === "local" ? <><path d="M7 39h34M11 39V20l9 5V14l10 6V9h7v30M17 31h3m7 0h3" /><path d="M8 12h7M11.5 8.5v7" /></> : <><path d="M37 17A15 15 0 0 0 11 14L7 20m0-11v11h11M11 31a15 15 0 0 0 26 3l4-6m0 11V28H30" /><path d="m19 24 4 4 7-8" /></>}
+  return <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="square" strokeLinejoin="round" aria-hidden="true">
+    {kind === "material" ? <><path d="M21 32 50 15l29 17v36L50 85 21 68Z" /><path d="m21 32 29 18 29-18M50 50v35" /><path d="m35 24 29 18" /></> : kind === "local" ? <><path d="M14 81h72M20 81V44l23 13V33l23 13V19h14v62" /><path d="M35 70h2m17 0h2" /><path d="M18 20h18M27 11v18" strokeWidth="6" /></> : <><path d="M20 41a31 31 0 0 1 54-15l7 9M81 15v20H61M80 59a31 31 0 0 1-54 15l-7-9M19 85V65h20" /><circle cx="50" cy="50" r="5" fill="currentColor" stroke="none" /></>}
   </svg>;
 }
 
 export function ProductBenefits() {
   const benefits = [
-    { kind: "material" as const, title: "100% recycled plastic", copy: "For the plastic elements. Refills, frames and other components are specified separately." },
-    { kind: "local" as const, title: "Made in the UAE", copy: "Local design and fabrication. A direct conversation with the people making your product." },
-    { kind: "cycle" as const, title: "A complete circular solution", copy: "Connect collection, processing and product making. Ask us about using your own suitable plastic waste." },
+    { kind: "material" as const, title: <>100% recycled<br />plastic.</> },
+    { kind: "local" as const, title: <>Made in<br />the UAE.</> },
+    { kind: "cycle" as const, title: <>Complete<br />circular solution.</> },
   ];
   return <section className="product-benefits section-pad" aria-label="Why choose REE products">
-    {benefits.map((benefit) => <article key={benefit.kind}><BenefitIcon kind={benefit.kind} /><h2>{benefit.title}</h2><p>{benefit.copy}</p></article>)}
+    {benefits.map((benefit) => <article className={`benefit-${benefit.kind}`} key={benefit.kind}><BenefitIcon kind={benefit.kind} /><h2>{benefit.title}</h2></article>)}
   </section>;
 }
 

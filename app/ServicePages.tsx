@@ -3,7 +3,9 @@
 import FrameworkInteractive from "./FrameworkInteractive";
 import SortGame from "./SortGame";
 import { SolutionsLibrary } from "./SolutionPages";
-import { CustomProductBrief, ProductBenefits, ProductCatalogue, ProductIdeaPreview } from "./ProductCatalog";
+import { CustomProductBrief, ProductBenefits, ProductCatalogue } from "./ProductCatalog";
+import ProductProcess from "./ProductProcess";
+import { ProductCaseGallery } from "./ProductCases";
 
 import {
   ActionLink,
@@ -187,27 +189,14 @@ function ConsultingPage() {
 }
 
 function ProductsPage() {
-  const portfolio = [
-    ["real/01-jumeirah_furniture_s.jpeg", "Jumeirah Eco Village", "Furniture set", "Recycled-plastic seating and table for Al Qasr Hotel."],
-    ["real/02-arabian_warrior_meda.jpg", "Arabian Warrior", "Event medals", "A circular alternative to conventional race merchandise."],
-    ["real/04-circular_award_2026_.png", "Circularity Awards", "Custom trophies", "Locally fabricated awards made from recovered plastic."],
-    ["real/03-DSC00293.jpeg", "ADIB", "Coffee table", "A product made from waste collected through the bank’s own programme."],
-  ];
   return (
     <><SiteHeader current="products" /><main><ServiceHero type="products" />
       <ClientStrip current="products" compact />
-      <section className="product-process section-pad">
-        <div className="section-heading"><span className="section-index">FROM IDEA TO OBJECT</span><div><p className="kicker">Made locally from local waste</p><h2>Design the story.<br />Then make it tangible.</h2></div></div>
-        <div className="three-step-grid">{[["01","Idea","Share the audience, purpose, budget and reference. We turn the brief into feasible product routes."],["02","Design","We define size, material, colour mix, finish, branding and fabrication method — then optimise the design and price."],["03","Fabrication","The product is made in the UAE from locally collected plastic, then finished, assembled and delivered."]].map(([n,t,c])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{c}</p></article>)}</div>
-      </section>
-      <section className="portfolio-section section-pad">
-        <div className="portfolio-head"><span className="section-index">SELECTED WORK</span><h2>Waste with a<br />second first impression.</h2></div>
-        <div className="portfolio-grid">{portfolio.map(([image,client,title,copy],index)=><article className={index===0?"wide":""} key={client}><div style={{backgroundImage:`url('${assetHref(image,"products")}')`}}/><span>{client}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
-      </section>
+      <ProductProcess />
+      <ProductCaseGallery />
       <ProductCatalogue />
       <ProductBenefits />
       <CustomProductBrief />
-      <ProductIdeaPreview />
       <FaqSection type="products" />
     </main><SiteFooter current="products" /></>
   );

@@ -4,9 +4,11 @@ import path from "node:path";
 import { build, createServer } from "vite-pages";
 import { generateSolutionPages } from "./generate-solution-pages.mjs";
 import { generateProductPages } from "./generate-product-pages.mjs";
+import { generateProductCases } from "./generate-product-cases.mjs";
 
 await generateSolutionPages();
 await generateProductPages();
+await generateProductCases();
 
 const separator = process.platform === "win32" ? ";" : ":";
 
