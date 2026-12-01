@@ -3,8 +3,10 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { build, createServer } from "vite-pages";
 import { generateSolutionPages } from "./generate-solution-pages.mjs";
+import { generateProductPages } from "./generate-product-pages.mjs";
 
 await generateSolutionPages();
+await generateProductPages();
 
 const separator = process.platform === "win32" ? ";" : ":";
 

@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { createProductBriefUrl } from "../app/product-brief.mjs";
 
 const root = new URL("../", import.meta.url);
 const solutionData = JSON.parse(await readFile(new URL("content/solutions.json", root), "utf8"));
+const catalogue = JSON.parse(await readFile(new URL("content/products.json", root), "utf8"));
+const productData = catalogue.products;
 const routes = [
   ["static-site/index.html", "https://reecycle.app/"],
   ["static-site/recycling/index.html", "https://reecycle.app/recycling/"],
@@ -12,6 +15,7 @@ const routes = [
   ["static-site/workshops/index.html", "https://reecycle.app/workshops/"],
   ["static-site/about/index.html", "https://reecycle.app/about/"],
   ...solutionData.map((solution) => [`static-site/${solution.slug}/index.html`, `https://reecycle.app/${solution.slug}/`]),
+  ...productData.map((product) => [`static-site/${product.slug}/index.html`, `https://reecycle.app/${product.slug}/`]),
 ];
 
 test("every published marketing route has a complete SEO head", async () => {
@@ -37,6 +41,7 @@ test("every published route exposes its full main content and mobile navigation 
     "recover value from what remains", "Reports show collection, not material outcome", "Most businesses are flying blind",
     "Jumeirah Eco Village", "One ordinary outlet", "See the sorting, the data and the products",
     ...solutionData.map(({ title }) => title),
+    ...productData.map(({ name }) => name),
   ];
 
   for (const [index, [file, canonical]] of routes.entries()) {
@@ -147,8 +152,64 @@ test("the production build contains every direct GitHub Pages route", async () =
   for (const [file] of routes) {
     const outputFile = file.replace("static-site/", "pages-dist/");
     const html = await readFile(new URL(outputFile, root), "utf8");
-    assert.ok(html.includes('property="og:image" content="https://reecycle.app/og.png?v=2"'), outputFile);
+    const product = productData.find((item) => file === `static-site/${item.slug}/index.html`);
+    const socialUrl = product ? `https://reecycle.app/assets/${product.image}` : "https://reecycle.app/og.png?v=2";
+    assert.ok(html.includes(`property="og:image" content="${socialUrl}"`), outputFile);
     assert.match(html, /assets\/main-[^\"]+\.js/);
     assert.match(html, /assets\/main-[^\"]+\.css/);
   }
+});
+
+test("the product collection is visible without scripts and links to every product", async () => {
+  const html = await readFile(new URL("pages-dist/products/index.html", root), "utf8");
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+  assert.ok(main);
+  assert.ok(main.indexOf('class="portfolio-section') < main.indexOf('id="catalogue"'));
+  assert.doesNotMatch(main, /HANDS-ON WORKSHOPS|THREE WAYS TO START|Where should we send it|THE PEOPLE BEHIND THE DATA|Independent enough to check/);
+  assert.match(main, /Generation is not connected/);
+  assert.match(main, /<button[^>]*disabled[^>]*>Generate a concept/);
+  assert.match(main, /Continue in WhatsApp/);
+  for (const category of catalogue.categories) assert.ok(main.includes(`id="${category.id}"`));
+  for (const product of productData) assert.ok(main.includes(`href="../${product.slug}/"`));
+});
+
+test("every product has a real local image, honest quote data and its own customisation form", async () => {
+  const slugs = new Set();
+  for (const product of productData) {
+    assert.ok(!slugs.has(product.slug), `Duplicate product: ${product.slug}`);
+    slugs.add(product.slug);
+    assert.ok(catalogue.categories.some((category) => category.id === product.category));
+    assert.ok((await readFile(new URL(`public/assets/${product.image}`, root))).length > 1000);
+    const html = await readFile(new URL(`pages-dist/${product.slug}/index.html`, root), "utf8");
+    const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1]);
+    const item = data['@graph'].find((entry) => entry['@type'] === 'Product');
+    assert.equal(item.name, product.name);
+    assert.equal(item.url, `https://reecycle.app/${product.slug}/`);
+    assert.equal(item.offers, undefined, 'Do not invent a price or availability for quote-only products');
+    assert.match(html, /Minimum order/);
+    assert.match(html, /id="custom-project"/);
+    assert.match(html, /<form class="product-brief-form"/);
+    assert.match(html, /name="email"[^>]*type="email"|type="email"[^>]*name="email"/);
+    assert.match(html, /required=""/);
+    assert.match(html, /Opens WhatsApp with your brief/);
+    assert.match(html, /100% recycled plastic/);
+    assert.match(html, /Refills, frames and other components are specified separately/);
+    assert.doesNotMatch(html, /D:\\|Google Drive|catalog-assets|source\.pdf/);
+  }
+});
+
+test("the custom brief preserves the selected product and encodes all contact fields for review in WhatsApp", () => {
+  const href = createProductBriefUrl("https://wa.me/971528518783", {
+    product: "Coffee table", name: "Draft & QA", email: "draft+qa@example.com", company: "R&D",
+    quantity: "250", brief: "Green / white\nReference: https://example.com/?a=1&b=2",
+  });
+  const url = new URL(href);
+  assert.equal(url.origin, "https://wa.me");
+  assert.equal(url.pathname, "/971528518783");
+  assert.equal([...url.searchParams.keys()].join(), "text");
+  const text = url.searchParams.get("text");
+  for (const expected of ["Starting point: Coffee table", "Name: Draft & QA", "Work email: draft+qa@example.com", "Company: R&D", "Quantity: 250", "Green / white\nReference: https://example.com/?a=1&b=2"]) assert.ok(text.includes(expected));
+  const custom = new URL(createProductBriefUrl("https://wa.me/971528518783", {})).searchParams.get("text");
+  assert.match(custom, /Starting point: Custom project/);
+  assert.match(custom, /Quantity: To discuss/);
 });

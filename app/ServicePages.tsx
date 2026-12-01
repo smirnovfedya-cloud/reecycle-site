@@ -1,26 +1,22 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
 import FrameworkInteractive from "./FrameworkInteractive";
 import SortGame from "./SortGame";
 import { SolutionsLibrary } from "./SolutionPages";
+import { CustomProductBrief, ProductBenefits, ProductCatalogue, ProductIdeaPreview } from "./ProductCatalog";
 
 import {
   ActionLink,
-  Arrow,
   ClientStrip,
-  CredibilityBlock,
   IdentityBlock,
   IndependenceBlock,
   MaterialPathways,
-  RouteKey,
   SiteFooter,
   SiteHeader,
   SiteVisitBand,
   WasteControlPanel,
   assetHref,
   facilityVisitHref,
-  routeHref,
   siteVisitHref,
   whatsappHref,
 } from "./MarketingBlocks";
@@ -50,9 +46,9 @@ const faqContent: Record<ServiceKey, Array<[string, string]>> = {
 
 function FaqSection({ type }: { type: ServiceKey }) {
   return (
-    <section className="faq-section section-pad">
+    <section className={`faq-section section-pad${type === "products" ? " product-faq" : ""}`}>
       <div><span className="section-index">COMMON QUESTIONS</span><p className="kicker">Before the first conversation</p><h2>Useful answers.<br />No waste theatre.</h2></div>
-      <div className="faq-list">{faqContent[type].map(([question, answer], index) => <details key={question} open={index === 0}><summary><span>0{index + 1}</span><b>{question}</b><i>+</i></summary><p>{answer}</p></details>)}</div>
+      <div className="faq-list">{faqContent[type].map(([question, answer], index) => <details key={question} open={type !== "products" && index === 0}><summary><span>0{index + 1}</span><b>{question}</b><i>+</i></summary><p>{answer}</p></details>)}</div>
     </section>
   );
 }
@@ -191,24 +187,12 @@ function ConsultingPage() {
 }
 
 function ProductsPage() {
-  const [catalogueOpen, setCatalogueOpen] = useState(false);
-  const catalogueName = useRef<HTMLInputElement>(null);
   const portfolio = [
     ["real/01-jumeirah_furniture_s.jpeg", "Jumeirah Eco Village", "Furniture set", "Recycled-plastic seating and table for Al Qasr Hotel."],
     ["real/02-arabian_warrior_meda.jpg", "Arabian Warrior", "Event medals", "A circular alternative to conventional race merchandise."],
     ["real/04-circular_award_2026_.png", "Circularity Awards", "Custom trophies", "Locally fabricated awards made from recovered plastic."],
     ["real/03-DSC00293.jpeg", "ADIB", "Coffee table", "A product made from waste collected through the bank’s own programme."],
   ];
-  const requestCatalogue = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const message = `Hi REE, I would like the Midori catalogue.\nName: ${String(data.get("name") || "")}\nWork email: ${String(data.get("email") || "")}\nCompany: ${String(data.get("company") || "")}`;
-    window.open(`${whatsappHref}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-    setCatalogueOpen(false);
-  };
-  useEffect(() => {
-    if (catalogueOpen) catalogueName.current?.focus();
-  }, [catalogueOpen]);
   return (
     <><SiteHeader current="products" /><main><ServiceHero type="products" />
       <ClientStrip current="products" compact />
@@ -220,19 +204,11 @@ function ProductsPage() {
         <div className="portfolio-head"><span className="section-index">SELECTED WORK</span><h2>Waste with a<br />second first impression.</h2></div>
         <div className="portfolio-grid">{portfolio.map(([image,client,title,copy],index)=><article className={index===0?"wide":""} key={client}><div style={{backgroundImage:`url('${assetHref(image,"products")}')`}}/><span>{client}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </section>
-      <section className="workshop-landing section-pad">
-        <div className="workshop-landing-image" style={{backgroundImage:`linear-gradient(90deg,rgba(4,23,16,.1),rgba(4,23,16,.72)),url('${assetHref("workshop-restored-v3.png","products")}')`}} />
-        <div><span className="section-index">HANDS-ON WORKSHOPS</span><p className="kicker">A circularity story people make themselves</p><h2>Sort it. Shred it.<br />Mould it. Keep it.</h2><p>Bring the full recycling cycle into your office. Your team handles the material, sees the machines work and leaves with a finished object.</p><ul><li>CSR and sustainability engagement</li><li>Team building with a tangible outcome</li><li>Compact equipment brought to your venue</li><li>One standard power outlet is enough</li></ul><ActionLink href={routeHref("workshops","products")}>Explore workshops</ActionLink></div>
-      </section>
-      <section className="product-routes section-pad"><span className="section-index">THREE WAYS TO START</span><div>
-        <article><div className="product-route-media" style={{backgroundImage:`url('${assetHref("circular-products-v3.png","products")}')`}}/><span>01 / READY FORMATS</span><h3>Midori catalogue</h3><p>Choose from existing furniture, gift and award formats, then adapt the colour and branding.</p><button type="button" onClick={() => setCatalogueOpen(true)}>Download the catalogue <Arrow /></button></article>
-        <article><div className="product-route-media" style={{backgroundImage:`url('${assetHref("workshop-restored-v3.png","products")}')`}}/><span>02 / TEAM EXPERIENCE</span><h3>DIY workshop</h3><p>Let your team follow the material through sorting, processing and making a finished object.</p><a href={routeHref("workshops","products")}>Explore workshops <Arrow /></a></article>
-        <article><div className="product-route-media" style={{backgroundImage:`url('${assetHref("real/01-jumeirah_furniture_s.jpeg","products")}')`}}/><span>03 / BESPOKE</span><h3>Custom fabrication</h3><p>Build a product around your brief, audience or a suitable stream of your own recovered plastic.</p><a href={`${whatsappHref}?text=${encodeURIComponent("Hi REE, I would like to discuss a custom recycled-plastic product.")}`} target="_blank" rel="noreferrer" aria-label="Send a custom fabrication brief to REE on WhatsApp; opens in a new tab">Send a brief <Arrow /></a></article>
-      </div></section>
-      <CredibilityBlock current="products" />
+      <ProductCatalogue />
+      <ProductBenefits />
+      <CustomProductBrief />
+      <ProductIdeaPreview />
       <FaqSection type="products" />
-      <section className="product-final section-pad"><span className="section-index">SEND THE BRIEF</span><h2>A sketch, a reference<br />or one rough idea is enough.</h2><p>We will tell you what is feasible, which material and process fit, and what will drive timing and budget.</p><ActionLink href={`${whatsappHref}?text=${encodeURIComponent("Hi REE, I have an idea for a circular product.")}`}>Send your idea</ActionLink></section>
-      {catalogueOpen && <div className="catalogue-modal" role="presentation" onMouseDown={() => setCatalogueOpen(false)} onKeyDown={(event) => { if (event.key === "Escape") setCatalogueOpen(false); }}><section className="catalogue-panel" role="dialog" aria-modal="true" aria-labelledby="catalogue-title" aria-describedby="catalogue-description" onMouseDown={(event) => event.stopPropagation()}><button className="catalogue-close" type="button" onClick={() => setCatalogueOpen(false)} aria-label="Close catalogue form">×</button><span className="section-index">MIDORI / PRODUCT CATALOGUE</span><h2 id="catalogue-title">Where should we send it?</h2><p id="catalogue-description">Leave your details and the REE team will send the latest catalogue to your work email.</p><form onSubmit={requestCatalogue}><label>Name<input ref={catalogueName} name="name" autoComplete="name" required /></label><label>Work email<input name="email" type="email" autoComplete="email" required /></label><label>Company <small>optional</small><input name="company" autoComplete="organization" /></label><button type="submit">Request the catalogue <Arrow /></button><small>Submitting opens a pre-filled WhatsApp request so the team can send the current PDF.</small></form></section></div>}
     </main><SiteFooter current="products" /></>
   );
 }

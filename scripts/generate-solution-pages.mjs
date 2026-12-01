@@ -136,6 +136,7 @@ export async function generateSolutionPages() {
   const sitemapRoutes = [
     ...primaryRoutes,
     ...solutions.map((solution) => [solution.slug, "monthly", "0.7"]),
+    ...JSON.parse(await readFile(path.join(root, "content", "products.json"), "utf8")).products.map((product) => [product.slug, "monthly", "0.7"]),
   ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

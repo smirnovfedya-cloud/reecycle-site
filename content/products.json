@@ -1,0 +1,260 @@
+{
+  "categories": [
+    {
+      "id": "accessories",
+      "name": "Accessories",
+      "description": "Useful everyday objects, made personal."
+    },
+    {
+      "id": "furniture",
+      "name": "Furniture",
+      "description": "Tables, seating and objects for the spaces we share."
+    },
+    {
+      "id": "trophies-and-medals",
+      "name": "Trophies & medals",
+      "description": "Recognition that carries a material story."
+    },
+    {
+      "id": "souvenirs",
+      "name": "Souvenirs",
+      "description": "Small things to take away and keep using."
+    }
+  ],
+  "products": [
+    {
+      "slug": "recycled-plastic-refillable-pen",
+      "name": "Refillable ballpoint pen",
+      "category": "accessories",
+      "summary": "A recycled-plastic pen designed for everyday writing and corporate gifting. The body can be personalised with your colour and artwork.",
+      "useCase": "An everyday object with a material story.",
+      "description": "A refillable pen keeps the recycled-plastic body in use when the ink runs out. Choose a colour mix and add UV-printed artwork for an office stationery set, an event or a corporate gift. The writing refill is a separate component; the recycled material is used for the body.",
+      "image": "products/refillable-pen.webp",
+      "imageAlt": "Refillable ballpoint pen from the Midori product catalogue",
+      "specs": {
+        "Refill": "Compatible with standard BIC Cristal refills",
+        "Customisation": "Colour and UV-printed artwork"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Refillable ballpoint pen UAE | REE",
+      "seoDescription": "Explore refillable ballpoint pen made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-dining-table",
+      "name": "Dining table",
+      "category": "furniture",
+      "summary": "A recycled-plastic tabletop with a terrazzo-style finish, paired with a base selected for your space.",
+      "useCase": "Bring recovered material to the table.",
+      "description": "Use a recycled-plastic tabletop as a focal point in a meeting space, dining area or hospitality interior. The catalogue format combines a patterned top with a separate base. Discuss the tabletop shape, dimensions and colours together with the base style so the finished piece fits its setting.",
+      "image": "products/dining-table.webp",
+      "imageAlt": "Dining table from the Midori product catalogue",
+      "specs": {
+        "Tabletop": "Up to 95 cm",
+        "Customisation": "Tabletop shape, size and colour; base style and colour"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Dining table UAE | REE",
+      "seoDescription": "Explore dining table made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-coffee-table",
+      "name": "Coffee table",
+      "category": "furniture",
+      "summary": "A recycled-plastic coffee table for reception areas, meeting spaces and shared interiors. Choose the tabletop shape and a base to suit the room.",
+      "useCase": "A useful centrepiece for a shared space.",
+      "description": "A coffee table puts the pattern and texture of recovered plastic where people can see it every day. Start with a reception area, lounge or informal meeting space, then choose a tabletop shape and base. The recycled-plastic top and separate base are specified as part of the same brief.",
+      "image": "products/coffee-table.webp",
+      "imageAlt": "Coffee table from the Midori product catalogue",
+      "specs": {
+        "Tabletop": "Up to 95 cm",
+        "Customisation": "Tabletop shape, size and colour; custom-made base"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Coffee table UAE | REE",
+      "seoDescription": "Explore coffee table made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-dining-chair",
+      "name": "Dining chair",
+      "category": "furniture",
+      "summary": "A minimalist dining chair with a recycled-plastic seat and backrest on a metal frame.",
+      "useCase": "A place to sit. A different material choice.",
+      "description": "This chair pairs a recycled-plastic seat and backrest with a metal frame. It gives the recovered material a visible role in a familiar piece of furniture. Coordinate the plastic and frame colours for a dining space, shared office area or hospitality project.",
+      "image": "products/dining-chair.webp",
+      "imageAlt": "Dining chair from the Midori product catalogue",
+      "specs": {
+        "Construction": "Recycled-plastic seat and backrest; metal frame",
+        "Customisation": "Plastic colour and frame colour"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Dining chair UAE | REE",
+      "seoDescription": "Explore dining chair made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-stool",
+      "name": "Stool",
+      "category": "furniture",
+      "summary": "A compact stool with a recycled-plastic seat and metal legs, suited to counters, small spaces and informal seating.",
+      "useCase": "Compact seating, made around your space.",
+      "description": "The stool combines a recycled-plastic seat with metal legs. Discuss the setting, required height and colour palette before ordering, whether it will sit beside a counter or form part of an informal seating area. The final dimensions and construction are confirmed with the brief.",
+      "image": "products/stool.webp",
+      "imageAlt": "Stool from the Midori product catalogue",
+      "specs": {
+        "Construction": "Recycled-plastic seat; metal legs",
+        "Customisation": "Seat colour and frame colour"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Stool UAE | REE",
+      "seoDescription": "Explore stool made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-planter-box",
+      "name": "Planter box",
+      "category": "furniture",
+      "summary": "A tall planter made from recycled plastic, bringing a material story to office greenery and shared spaces.",
+      "useCase": "Make room for greenery and recovered plastic.",
+      "description": "A tall recycled-plastic planter can bring a consistent material palette to a reception area, shared office or hospitality space. Tell us where it will stand, the intended planting arrangement and the available footprint. Colour, dimensions and practical planting details are agreed before fabrication.",
+      "image": "products/planter-box.webp",
+      "imageAlt": "Planter box from the Midori product catalogue",
+      "specs": {
+        "Material": "Recycled plastic",
+        "Customisation": "Colour; dimensions to discuss"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Planter box UAE | REE",
+      "seoDescription": "Explore planter box made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-display-stand",
+      "name": "Display stand",
+      "category": "furniture",
+      "summary": "A simple recycled-plastic pillar for displaying products or creating a counter at an event or exhibition.",
+      "useCase": "Give your product a considered platform.",
+      "description": "This simple pillar format creates a surface for merchandise, an exhibition object or an event counter. Recycled plastic brings a visible pattern to the stand itself. Share the object you need to display, the space available and your branding so we can review dimensions and the right fabrication approach.",
+      "image": "products/display-stand.webp",
+      "imageAlt": "Display stand from the Midori product catalogue",
+      "specs": {
+        "Material": "Recycled plastic",
+        "Customisation": "Colour, size and shape"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Display stand UAE | REE",
+      "seoDescription": "Explore display stand made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-succulent-pot",
+      "name": "Succulent pot",
+      "category": "souvenirs",
+      "summary": "A compact plant pot for a desktop succulent. Supply it ready to fill or discuss a pre-planted gift with recycled-paper packaging.",
+      "useCase": "A small gift that stays on the desk.",
+      "description": "A compact 6 × 6 cm pot offers a practical starting point for desk gifts and event souvenirs. Choose the plastic colour and discuss whether the pot should arrive empty or with a plant. Recycled-paper packaging is an option to review alongside the product and gifting brief.",
+      "image": "products/succulent-pot.webp",
+      "imageAlt": "Succulent pot from the Midori product catalogue",
+      "specs": {
+        "Size": "6 × 6 cm",
+        "Customisation": "Colour; recycled-paper gift packaging"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Succulent pot UAE | REE",
+      "seoDescription": "Explore succulent pot made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-coaster",
+      "name": "Recycled-plastic coaster",
+      "category": "souvenirs",
+      "summary": "A terrazzo-style coaster made from recycled plastic, with options for custom shapes, colours and company branding.",
+      "useCase": "A familiar object, with your own finish.",
+      "description": "A coaster is a compact way to introduce recycled plastic into a workplace, hospitality setting or gift set. The catalogue format can be adapted through its outline, dimensions, colour mix and printed branding. Discuss a single item or a coordinated set for your audience.",
+      "image": "products/coaster.webp",
+      "imageAlt": "Recycled-plastic coaster from the Midori product catalogue",
+      "specs": {
+        "Material": "100% recycled plastic",
+        "Customisation": "Shape, dimensions, colours and logo printing"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Coaster UAE | REE",
+      "seoDescription": "Explore recycled-plastic coaster made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-flat-medal",
+      "name": "Flat medal",
+      "category": "trophies-and-medals",
+      "summary": "A flat recycled-plastic medal with UV-printed artwork. A practical starting point for an event medal without a bespoke mould.",
+      "useCase": "Mark the finish with a new material story.",
+      "description": "Start with an 8 cm round recycled-plastic medal and UV-printed event artwork, or discuss a different outline. This flat format is a starting point for participation medals and recognition pieces without a bespoke mould. Share the design, quantity and event date to agree the material and finish.",
+      "image": "products/flat-medal.webp",
+      "imageAlt": "Flat medal from the Midori product catalogue",
+      "specs": {
+        "Standard size": "8 cm round medal",
+        "Customisation": "Material colour, artwork and outline"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Flat medal UAE | REE",
+      "seoDescription": "Explore flat medal made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-square-trophy",
+      "name": "Square trophy",
+      "category": "trophies-and-medals",
+      "summary": "A simple square award with the appearance of a solid piece of marble. Personalise the surface for a recognition programme or event.",
+      "useCase": "Recognition with a simple, solid form.",
+      "description": "The Square trophy gives your artwork and recipient details a clear surface on a recycled-plastic award. Its material pattern has a marble-like appearance. Discuss the colour mix, dimensions and printed design for an event, an internal recognition programme or a presentation.",
+      "image": "products/square-trophy.webp",
+      "imageAlt": "Square trophy from the Midori product catalogue",
+      "specs": {
+        "Customisation": "Colour, dimensions, outline and UV-printed artwork"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Square trophy UAE | REE",
+      "seoDescription": "Explore square trophy made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-circle-trophy",
+      "name": "Circle trophy",
+      "category": "trophies-and-medals",
+      "summary": "A round recycled-plastic award with a clear surface for your event branding and recipient details.",
+      "useCase": "A rounded format for a personal achievement.",
+      "description": "The Circle trophy uses a round award shape with space for event branding, a name and a message. Choose the recovered-plastic material and review dimensions and UV-printed artwork with the team. A different outline can also be explored as part of a custom brief.",
+      "image": "products/circle-trophy.webp",
+      "imageAlt": "Circle trophy from the Midori product catalogue",
+      "specs": {
+        "Customisation": "Material, dimensions, outline and UV-printed artwork"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Circle trophy UAE | REE",
+      "seoDescription": "Explore circle trophy made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-circularrow-trophy",
+      "name": "Circularrow trophy",
+      "category": "trophies-and-medals",
+      "summary": "An open circular trophy designed around the idea of circularity. Adapt the material, size and artwork for your award.",
+      "useCase": "An award shaped around circularity.",
+      "description": "An open circular form makes the material story part of the award itself. The Circularrow format can be adapted through material, dimensions and printed artwork. Share the occasion, recipient details and your preferred colour direction to develop the final piece.",
+      "image": "products/circularrow-trophy.webp",
+      "imageAlt": "Circularrow trophy from the Midori product catalogue",
+      "specs": {
+        "Customisation": "Material, dimensions, outline and UV-printed artwork"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Circularrow trophy UAE | REE",
+      "seoDescription": "Explore circularrow trophy made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    },
+    {
+      "slug": "recycled-plastic-form-shift-trophy",
+      "name": "Form Shift trophy",
+      "category": "trophies-and-medals",
+      "summary": "An architectural trophy built from stacked geometric forms, with options for printed or engraved personalisation.",
+      "useCase": "A sculptural object for a milestone.",
+      "description": "Stacked geometric forms give the Form Shift trophy an architectural character. Discuss the material combination, dimensions and whether printed or engraved details best suit your design. It is a starting point for a distinctive recognition piece, with the final construction agreed for your order.",
+      "image": "products/form-shift-trophy.webp",
+      "imageAlt": "Form Shift trophy from the Midori product catalogue",
+      "specs": {
+        "Customisation": "Material, dimensions, UV printing and engraving"
+      },
+      "minimumOrder": "On request",
+      "seoTitle": "Recycled Plastic Form Shift trophy UAE | REE",
+      "seoDescription": "Explore form shift trophy made in the UAE with recycled plastic. Discuss colours, branding and quantities with REE. Price on request."
+    }
+  ]
+}
