@@ -14,6 +14,6 @@ The shared product benefits and enquiry form live in `app/ProductCatalog.tsx`. T
 
 Portfolio projects live in `content/product-cases.json`. Each entry supplies one gallery slide and its own pre-rendered case page, metadata and sitemap URL. Use a permanent `project-` slug, verified project details and actual project photography. Keep evidence records and commercial documents outside the repository. `relatedProduct` must match a catalogue slug. The gallery supports native scrolling and anchor links without JavaScript; buttons and arrow keys enhance navigation after hydration.
 
-`app/ProductProcess.tsx` contains the three visual process states. Rotation runs only while the section is visible, with a pause control, manual stage selection and respect for reduced-motion preferences.
+`app/ProductProcess.tsx` contains an illustrative conference gift-set brief, design options and a finished-product concept. The example budget of AED 30 is part of the visitor's fictional brief, not an advertised price or a confirmed quote. The three generated images in `public/assets/process/` are illustrations, not client case photography. Keep them separate from portfolio evidence. All three frames and the message ship in HTML; a no-script fallback displays the frames in sequence. Rotation runs only while the section is visible, with an icon pause control, manual stage selection and respect for reduced-motion preferences.
 
 Validate the relevant desktop and mobile views before any separately authorised release.

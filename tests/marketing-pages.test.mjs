@@ -172,6 +172,13 @@ test("the product collection is visible without scripts and links to every produ
   assert.doesNotMatch(main, /HANDS-ON WORKSHOPS|THREE WAYS TO START|Where should we send it|THE PEOPLE BEHIND THE DATA|Independent enough to check/);
   assert.doesNotMatch(main, /product-idea-preview|Generate a concept|Generation is not connected/);
   assert.match(main, /Continue in WhatsApp/);
+  assert.match(main, /Example WhatsApp brief/);
+  assert.match(main, /conference for 250 people/);
+  assert.match(main, /Budget: AED 30 per person/);
+  for (const image of ["gift-sketch.webp", "gift-design.webp", "gift-made.webp"]) {
+    assert.ok(main.includes(`src="../assets/process/${image}"`), `Process image must ship in HTML: ${image}`);
+    assert.ok((await readFile(new URL(`public/assets/process/${image}`, root))).length > 1000);
+  }
   for (const category of catalogue.categories) assert.ok(main.includes(`id="${category.id}"`));
   for (const product of productData) assert.ok(main.includes(`href="../${product.slug}/"`));
 });
