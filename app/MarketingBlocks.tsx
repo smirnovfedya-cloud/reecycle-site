@@ -97,11 +97,6 @@ export function ClientStrip({ current = "", compact = false }: { current?: Route
     <section className={`client-strip${compact ? " client-strip-compact" : ""}`} aria-label="Selected REE clients">
       <div className="client-intro">
         <span>Trusted by teams at</span>
-        <label className="client-motion-control" title="Pause or resume scrolling">
-          <input type="checkbox" aria-label="Pause logo scrolling" />
-          <svg className="client-pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
-          <svg className="client-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 10 7-10 7Z" /></svg>
-        </label>
       </div>
       <div className="client-marquee" tabIndex={0} role="region" aria-label="Client logos">
         <div className="client-track">

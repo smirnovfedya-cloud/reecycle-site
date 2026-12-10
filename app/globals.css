@@ -193,23 +193,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
 .scroll-cue i { width: 1px; height: 24px; background: var(--orange); animation: scrollPulse 1.5s ease infinite; }
 
 .client-strip { min-width: 0; display: grid; gap: 12px; padding: 24px 0 32px; overflow: hidden; background: #071e17; color: white; }
-.client-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 5vw; }
+.client-intro { padding: 0 5vw; }
 .client-intro > span { font-size: 16px; line-height: 1.2; font-weight: 620; }
-.client-motion-control { position: relative; display: grid; flex: 0 0 44px; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; color: var(--mint); transition: color .2s, background .2s; }
-.client-motion-control input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.client-motion-control svg { grid-area: 1 / 1; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.client-motion-control:hover { color: var(--orange); background: rgba(255,255,255,.045); }
-.client-motion-control:has(input:focus-visible) { outline: 2px solid var(--mint); outline-offset: 3px; }
-.client-motion-control .client-play-icon { display: none; }
-.client-motion-control:has(input:checked) .client-pause-icon { display: none; }
-.client-motion-control:has(input:checked) .client-play-icon { display: block; }
 .client-marquee { min-width: 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .client-marquee:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
 .client-track { display: flex; width: max-content; animation: client-scroll 48s linear infinite; }
 .client-group { display: flex; flex: 0 0 auto; min-width: 100vw; justify-content: space-around; gap: 16px; padding-right: 16px; }
 .client-logo { flex: 0 0 300px; width: 300px; min-width: 0; height: 144px; padding: 18px 20px; display: grid; place-items: center; }
 .client-logo svg { display: block; width: 100%; max-width: 260px; height: 108px; overflow: hidden; }
-.client-strip:has(.client-motion-control input:checked) .client-track,
 .client-marquee:focus-within .client-track { animation-play-state: paused; }
 @media (hover: hover) { .client-marquee:hover .client-track { animation-play-state: paused; } }
 @keyframes client-scroll { to { transform: translateX(-50%); } }
@@ -538,7 +529,7 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; heigh
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 22px; }
   .hero-proof { display: none; }
   .client-strip { padding: 20px 0 28px; gap: 16px; }
-  .client-intro { gap: 16px; padding: 0 20px; }
+  .client-intro { padding: 0 20px; }
   .client-group { gap: 12px; padding-right: 12px; }
   .client-logo { flex-basis: 240px; width: 240px; height: 132px; padding: 20px; }
   .client-logo svg { height: 90px; }
@@ -998,7 +989,7 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; heigh
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .client-track { animation: none !important; transform: none !important; }
-  .client-group[aria-hidden="true"], .client-motion-control { display: none; }
+  .client-group[aria-hidden="true"] { display: none; }
   .client-marquee { overflow-x: auto; mask-image: none; scrollbar-width: thin; scrollbar-color: var(--mint) transparent; }
   .hero-media { animation:none!important; }
   .rain-item { animation:none!important; top:20px; opacity:.88; }
