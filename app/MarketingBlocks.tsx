@@ -84,8 +84,7 @@ const clients = [
   { id: "ecd", name: "Expo City Dubai", file: "webp", width: 301, height: 301, viewBox: "36 91 228 113" },
   { id: "croda", name: "Croda", file: "webp", width: 320, height: 198, viewBox: "4 70 313 84" },
   { id: "ihc", name: "IHC", file: "webp", width: 301, height: 301, viewBox: "91 84 126 122" },
-  { id: "taste-dubai", name: "Taste of Dubai", file: "svg", width: 440, height: 208, viewBox: "0 0 440 208", caption: "Dubai" },
-  { id: "taste-abu-dhabi", name: "Taste of Abu Dhabi", file: "svg", width: 485, height: 226, viewBox: "0 0 485 226", caption: "Abu Dhabi" },
+  { id: "mena", name: "MENA Live Events", file: "webp", width: 5094, height: 1592, viewBox: "336 138 4422 1317" },
   { id: "aujan", name: "Aujan", file: "webp", width: 301, height: 301, viewBox: "63 87 174 120" },
   { id: "adib", name: "ADIB", file: "webp", width: 301, height: 301, viewBox: "4 118 295 58" },
   { id: "jumeirah", name: "Jumeirah Group", file: "svg", width: 347, height: 64, viewBox: "0 0 347 64" },
@@ -96,17 +95,28 @@ const clients = [
 export function ClientStrip({ current = "", compact = false }: { current?: RouteKey; compact?: boolean }) {
   return (
     <section className={`client-strip${compact ? " client-strip-compact" : ""}`} aria-label="Selected REE clients">
-      <div className="client-intro"><span>Trusted by teams at</span><b>UAE CLIENTS</b></div>
-      <div className="client-track">
-        {clients.map((client) => (
-          <div className={`client-logo${client.id.startsWith("taste-") ? " client-logo-taste" : ""}`} key={client.id}>
-            {/* Frame the artwork, excluding the original files' transparent margins. */}
-            <svg viewBox={client.viewBox} role="img" aria-label={`${client.name} client logo`}>
-              <image href={assetHref(`client-${client.id}.${client.file}`, current)} width={client.width} height={client.height} />
-            </svg>
-            {"caption" in client && <span className="client-logo-caption" aria-hidden="true">{client.caption}</span>}
-          </div>
-        ))}
+      <div className="client-intro">
+        <span>Trusted by teams at</span>
+        <label className="client-motion-control">
+          <input type="checkbox" />
+          <span>Pause scrolling</span>
+        </label>
+      </div>
+      <div className="client-marquee" tabIndex={0} role="region" aria-label="Client logos">
+        <div className="client-track">
+          {[false, true].map((repeat) => (
+            <div className="client-group" key={String(repeat)} aria-hidden={repeat ? true : undefined}>
+              {clients.map((client) => (
+                <div className="client-logo" key={client.id}>
+                  {/* Frame the artwork, excluding the original files' transparent margins. */}
+                  <svg viewBox={client.viewBox} role="img" aria-label={`${client.name} client logo`}>
+                    <image href={assetHref(`client-${client.id}.${client.file}`, current)} width={client.width} height={client.height} />
+                  </svg>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

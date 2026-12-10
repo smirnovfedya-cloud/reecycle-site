@@ -192,17 +192,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
 .scroll-cue span { font: 520 7px "REE Mono", monospace; letter-spacing: .2em; color: rgba(255,255,255,.4); }
 .scroll-cue i { width: 1px; height: 24px; background: var(--orange); animation: scrollPulse 1.5s ease infinite; }
 
-.client-strip { display: grid; gap: 24px; padding: 32px 5vw; background: #071e17; color: white; }
-.client-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.client-intro span { font-size: 16px; line-height: 1.2; font-weight: 620; }
-.client-intro b { font: 560 8px "REE Mono", monospace; letter-spacing: .13em; color: var(--green); }
-.client-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.client-logo { min-width: 0; min-height: 122px; padding: 22px; display: grid; place-items: center; border: 1px solid var(--line-light); border-radius: 11px; background: rgba(255,255,255,.045); transition: background .3s, transform .3s, box-shadow .3s; }
-.client-logo:hover { background: rgba(255,255,255,.1); transform: translateY(-5px); box-shadow: 0 14px 30px rgba(0,0,0,.18); }
-.client-logo svg { display: block; width: 100%; max-width: 230px; height: 78px; overflow: hidden; }
-.client-logo-taste, .client-logo-taste:hover { background: var(--paper); }
-.client-logo-caption { color: var(--ink); font: 650 12px/1.2 "REE Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
-.client-logo-taste:has(.client-logo-caption) svg { height: 58px; }
+.client-strip { min-width: 0; display: grid; gap: 20px; padding: 28px 0 36px; overflow: hidden; background: #071e17; color: white; }
+.client-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 5vw; }
+.client-intro > span { font-size: 16px; line-height: 1.2; font-weight: 620; }
+.client-motion-control { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; color: var(--mint); font-size: 12px; }
+.client-motion-control input { width: 16px; height: 16px; margin: 0; accent-color: var(--mint); cursor: pointer; }
+.client-marquee { min-width: 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+.client-marquee:focus-visible { outline: 2px solid var(--mint); outline-offset: -2px; }
+.client-track { display: flex; width: max-content; animation: client-scroll 64s linear infinite; }
+.client-group { display: flex; flex: 0 0 auto; min-width: 100vw; justify-content: space-around; gap: 16px; padding-right: 16px; }
+.client-logo { flex: 0 0 300px; width: 300px; min-width: 0; height: 152px; padding: 24px; display: grid; place-items: center; border: 1px solid var(--line-light); border-radius: 11px; background: rgba(255,255,255,.045); }
+.client-logo svg { display: block; width: 100%; max-width: 250px; height: 100px; overflow: hidden; }
+.client-strip:has(.client-motion-control input:checked) .client-track,
+.client-marquee:focus-within .client-track { animation-play-state: paused; }
+@media (hover: hover) { .client-marquee:hover .client-track { animation-play-state: paused; } }
+@keyframes client-scroll { to { transform: translateX(-50%); } }
 
 .section-pad { padding: 120px 5vw; }
 #solutions, #impact, #proof, #outcome, #route-cards, #framework { scroll-margin-top: 84px; }
@@ -527,11 +531,11 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; heigh
   .hero-copy { font-size: 16px; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 22px; }
   .hero-proof { display: none; }
-  .client-strip { padding: 24px 20px; gap: 20px; }
-  .client-intro { gap: 16px; }
-  .client-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .client-logo { min-height: 96px; padding: 12px 8px; }
-  .client-logo svg { height: 64px; }
+  .client-strip { padding: 20px 0 28px; gap: 16px; }
+  .client-intro { gap: 16px; padding: 0 20px; }
+  .client-group { gap: 12px; padding-right: 12px; }
+  .client-logo { flex-basis: 240px; width: 240px; height: 132px; padding: 20px; }
+  .client-logo svg { height: 90px; }
   .section-pad { padding: 88px 20px; }
   .section-heading, .manifesto { grid-template-columns: 1fr; gap: 36px; }
   .manifesto { min-height: auto; }
@@ -987,6 +991,9 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; heigh
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .client-track { animation: none !important; transform: none !important; }
+  .client-group[aria-hidden="true"], .client-motion-control { display: none; }
+  .client-marquee { overflow-x: auto; mask-image: none; scrollbar-width: thin; scrollbar-color: var(--mint) transparent; }
   .hero-media { animation:none!important; }
   .rain-item { animation:none!important; top:20px; opacity:.88; }
   .rain-item:nth-child(n+7) { top:82px; }
