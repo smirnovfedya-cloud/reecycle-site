@@ -196,10 +196,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {
 .client-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .client-intro span { font-size: 16px; line-height: 1.2; font-weight: 620; }
 .client-intro b { font: 560 8px "REE Mono", monospace; letter-spacing: .13em; color: var(--green); }
-.client-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.client-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .client-logo { min-width: 0; min-height: 122px; padding: 22px; display: grid; place-items: center; border: 1px solid var(--line-light); border-radius: 11px; background: rgba(255,255,255,.045); transition: background .3s, transform .3s, box-shadow .3s; }
 .client-logo:hover { background: rgba(255,255,255,.1); transform: translateY(-5px); box-shadow: 0 14px 30px rgba(0,0,0,.18); }
 .client-logo svg { display: block; width: 100%; max-width: 230px; height: 78px; overflow: hidden; }
+.client-logo-taste, .client-logo-taste:hover { background: var(--paper); }
+.client-logo-caption { color: var(--ink); font: 650 12px/1.2 "REE Sans", sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.client-logo-taste:has(.client-logo-caption) svg { height: 58px; }
 
 .section-pad { padding: 120px 5vw; }
 #solutions, #impact, #proof, #outcome, #route-cards, #framework { scroll-margin-top: 84px; }
@@ -526,7 +529,7 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; heigh
   .hero-proof { display: none; }
   .client-strip { padding: 24px 20px; gap: 20px; }
   .client-intro { gap: 16px; }
-  .client-track { gap: 8px; }
+  .client-track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .client-logo { min-height: 96px; padding: 12px 8px; }
   .client-logo svg { height: 64px; }
   .section-pad { padding: 88px 20px; }
