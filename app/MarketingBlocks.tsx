@@ -81,12 +81,15 @@ export function SiteHeader({ current = "" }: { current?: RouteKey }) {
 }
 
 const clients = [
-  { id: "ecd", name: "ECD" },
-  { id: "croda", name: "Croda" },
-  { id: "ihc", name: "IHC" },
-  { id: "dwtc", name: "DWTC" },
-  { id: "aujan", name: "Aujan" },
-  { id: "adib", name: "ADIB" },
+  { id: "ecd", name: "Expo City Dubai", file: "webp", width: 301, height: 301, viewBox: "36 91 228 113" },
+  { id: "croda", name: "Croda", file: "webp", width: 320, height: 198, viewBox: "4 70 313 84" },
+  { id: "ihc", name: "IHC", file: "webp", width: 301, height: 301, viewBox: "91 84 126 122" },
+  { id: "dwtc", name: "Dubai World Trade Centre", file: "webp", width: 301, height: 301, viewBox: "0 102 301 90" },
+  { id: "aujan", name: "Aujan", file: "webp", width: 301, height: 301, viewBox: "63 87 174 120" },
+  { id: "adib", name: "ADIB", file: "webp", width: 301, height: 301, viewBox: "4 118 295 58" },
+  { id: "jumeirah", name: "Jumeirah Group", file: "svg", width: 347, height: 64, viewBox: "0 0 347 64" },
+  { id: "dubai-holding", name: "Dubai Holding", file: "svg", width: 81, height: 63, viewBox: "0 0 81 63" },
+  { id: "bnw", name: "BNW Developments", file: "png", width: 200, height: 184, viewBox: "0 0 200 184" },
 ];
 
 export function ClientStrip({ current = "", compact = false }: { current?: RouteKey; compact?: boolean }) {
@@ -94,7 +97,14 @@ export function ClientStrip({ current = "", compact = false }: { current?: Route
     <section className={`client-strip${compact ? " client-strip-compact" : ""}`} aria-label="Selected REE clients">
       <div className="client-intro"><span>Trusted by teams at</span><b>UAE CLIENTS</b></div>
       <div className="client-track">
-        {clients.map((client) => <div className="client-logo" key={client.id}><img src={assetHref(`client-${client.id}.webp`, current)} alt={`${client.name} client logo`} /></div>)}
+        {clients.map((client) => (
+          <div className="client-logo" key={client.id}>
+            {/* Frame the artwork, excluding the original files' transparent margins. */}
+            <svg viewBox={client.viewBox} role="img" aria-label={`${client.name} client logo`}>
+              <image href={assetHref(`client-${client.id}.${client.file}`, current)} width={client.width} height={client.height} />
+            </svg>
+          </div>
+        ))}
       </div>
     </section>
   );

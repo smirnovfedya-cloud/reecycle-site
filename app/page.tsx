@@ -2,18 +2,13 @@
 
 import OutcomeFlow from "./OutcomeFlow";
 import RadarMachine from "./RadarMachine";
-import { CredibilityBlock, SiteFooter, SiteHeader, WasteControlPanel, routeHref, siteVisitHref, whatsappHref } from "./MarketingBlocks";
+import { ClientStrip, CredibilityBlock, SiteFooter, SiteHeader, WasteControlPanel, routeHref, siteVisitHref, whatsappHref } from "./MarketingBlocks";
 
 const services = [
   { number: "01", slug: "recycling", title: "Recycling & reporting", copy: "We set up the bins, collect, physically sort and document recoverable materials — with reporting your sustainability team can use.", route: ["Set up", "Collect", "Sort", "Report"], tags: ["Collection", "ESG data"], href: routeHref("recycling") },
   { number: "02", slug: "consulting", title: "Waste reduction consulting", copy: "We open the bags, find the real baseline and redesign the operation around what is actually being thrown away.", route: ["Audit", "Diagnose", "Redesign", "Reduce"], tags: ["Waste audits", "Implementation"], href: routeHref("consulting") },
   { number: "03", slug: "products", title: "Circular products", copy: "We turn locally recovered plastic into furniture, awards and gifts designed and made in the UAE.", route: ["Brief", "Design", "Fabricate", "Deliver"], tags: ["Made in UAE", "Local waste"], href: routeHref("products") },
   { number: "04", slug: "workshops", title: "Hands-on workshops", copy: "We bring a compact recycling line into your office so teams can sort, process and make a finished object themselves.", route: ["Collect", "Sort", "Process", "Make"], tags: ["Team activity", "One power outlet"], href: routeHref("workshops") },
-];
-
-const clients = [
-  { id: "ecd", name: "ECD" }, { id: "croda", name: "Croda" }, { id: "ihc", name: "IHC" },
-  { id: "dwtc", name: "DWTC" }, { id: "aujan", name: "Aujan" }, { id: "adib", name: "ADIB" },
 ];
 
 function Arrow() { return <span aria-hidden="true">↗</span>; }
@@ -43,10 +38,7 @@ export default function Home() {
         <div className="scroll-cue"><span>SCROLL</span><i /></div>
       </section>
 
-      <section className="client-strip" aria-label="Selected clients">
-        <div className="client-intro"><span>Trusted by teams at</span><b>UAE CLIENTS</b></div>
-        <div className="client-track">{clients.map((client) => <div className="client-logo" key={client.id}><img src={`assets/client-${client.id}.webp`} alt={`${client.name} client logo`} /></div>)}</div>
-      </section>
+      <ClientStrip />
 
       <section className="manifesto manifesto-how section-pad" id="outcome">
         <div className="section-index">01 / HOW WE DO IT</div>
